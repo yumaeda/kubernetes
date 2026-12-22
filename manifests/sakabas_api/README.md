@@ -13,13 +13,13 @@ kubens sakabas-api
 ```
 ## Create Secrets
 ```zsh
-kubectl create secret generic s3-id --from-literal=s3-id='${S3_ID}'
-kubectl create secret generic s3-secret --from-literal=s3-secret='${S3_SECRET}'
-kubectl create secret generic s3-region --from-literal=s3-region='${S3_REGION}'
-kubectl create secret generic tidb-pwd --from-literal=tidb-pwd='${TIDB_PWD}'
-kubectl create secret generic tidb-host --from-literal=tidb-host='${TIDB_HOST}'
-kubectl create secret generic tidb-name --from-literal=tidb-name='${TIDB_NAME}'
-kubectl create secret generic tidb-user --from-literal=tidb-user='${TIDB_USER}'
+kubectl create secret generic s3-id --from-literal=s3-id=$S3_ID &&
+kubectl create secret generic s3-secret --from-literal=s3-secret=$S3_SECRET &&
+kubectl create secret generic s3-region --from-literal=s3-region=$S3_REGION &&
+kubectl create secret generic tidb-pwd --from-literal=tidb-pwd=$TIDB_PWD &&
+kubectl create secret generic tidb-host --from-literal=tidb-host=$TIDB_HOST &&
+kubectl create secret generic tidb-name --from-literal=tidb-name=$TIDB_NAME &&
+kubectl create secret generic tidb-user --from-literal=tidb-user=$TIDB_USER
 ```
 ## Get a list of Secrets
 ```zsh
@@ -72,6 +72,10 @@ kubectl delete -f ingress.yaml
 ## Delete Google-managed certificate
 ```zsh
 kubectl delete -f certificate.yaml
+```
+## Delete Secret
+```zsh
+kubectl delete secret --all --namespace=sakabas-api
 ```
 ## Delete Service
 ```zsh
